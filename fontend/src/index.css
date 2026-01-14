@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+@layer components {
+    .spin > :nth-child(1) {
+        position: absolute;
+        transform: rotate(45deg);
+        border: 1px solid aliceblue;
+    }
+    .spin > :nth-child(2) {
+        opacity: 0;
+        display: none;
+    }
+    .spin > :nth-child(3) {
+        position: absolute;
+        transform: rotate(-45deg);
+        border: 1px solid aliceblue;
+    }
+}

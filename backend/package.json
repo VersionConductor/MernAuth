@@ -1,0 +1,31 @@
+{
+  "name": "node_auth",
+  "version": "1.0.0",
+  "description": "nodejs auth api",
+  "keywords": [
+    "api",
+    "node",
+    "express"
+  ],
+  "license": "ISC",
+  "author": "AUTHUSER",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "format": "prettier --write .",
+    "dev": "node --watch --env-file=.env src/index.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.1.1"
+  },
+  "devDependencies": {
+    "prettier": "3.7.4"
+  }
+}
