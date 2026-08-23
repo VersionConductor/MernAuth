@@ -36,5 +36,3 @@ app.use("/api/v1/auth/user", authRoutes);
 
 // export the app
 module.exports = { app };
-// ryyryr
-// বব

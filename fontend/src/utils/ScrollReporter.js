@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 const useScrollHeight = () => {
   const elementRef = useRef(null);
@@ -14,14 +14,14 @@ const useScrollHeight = () => {
 
   const toggleMenu = () => {
     if (elementRef.current) {
-        if (isExpanded) {
-            elementRef.current.style.maxHeight = null;
-        } else {
-            elementRef.current.style.maxHeight = `${scrollHeight}px`;
-        }
-        setIsExpanded(prevState => !prevState);
+      if (isExpanded) {
+        elementRef.current.style.maxHeight = null;
+      } else {
+        elementRef.current.style.maxHeight = `${scrollHeight}px`;
+      }
+      setIsExpanded((prevState) => !prevState);
     }
-  }
+  };
 
   return { elementRef, scrollHeight, toggleMenu };
 };

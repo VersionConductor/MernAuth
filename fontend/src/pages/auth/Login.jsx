@@ -1,70 +1,68 @@
-import { useAuthStatus } from '@/hook/AuthStatusContext';
-import { useCheckLogin } from '@/utils/CheckLogin';
-import useUserAuth from '@/utils/UserAuth';
-import React, { useId, useState } from 'react'
+import withPublic from "@/hoc/withPublic";
+import useUserAuth from "@/utils/UserAuth";
+import React, { useId, useState } from "react";
+import { Link } from "react-router-dom";
 
-export default function Login() {
+function Login() {
   const emailId = useId();
   const passwordId = useId();
-  const {handleAuthStatus} = useAuthStatus();
-  const {isLogdin, setIsLogdin} = useCheckLogin();
-  const {handleChange, auth} = useUserAuth({
+  const { handleChange, auth } = useUserAuth({
     email: "",
-    password: ""
+    password: "",
   });
   const [isLoading, setIsLoading] = useState(false);
   const [errors, setErrors] = useState(null);
   const [success, setSuccess] = useState(null);
 
-    const onSubmit = async (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
 
     setIsLoading(true);
 
     try {
-        const response = await fetch("http://localhost:3000/api/v1/auth/user/login", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify(auth)
-        });
+      const response = await fetch(
+        "http://localhost:3000/api/v1/auth/user/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(auth),
+        },
+      );
 
-        if (!response.ok) {
-            const errors = await response.json();
-            setErrors(errors.errors)
-            return;
-        }
+      if (!response.ok) {
+        const errors = await response.json();
+        setErrors(errors.errors);
+        return;
+      }
 
-        const result = await response.json();
-        if (result.success) {
-          localStorage.setItem("token", result.data.token);
-          setIsLogdin(true);
-          setSuccess(result.message);
-          setTimeout(() => {
-            window.location.reload();
-          }, 0);
-        }
-
+      const result = await response.json();
+      if (result.success) {
+        localStorage.setItem("token", result.data.token);
+        setSuccess(result.message);
+        setTimeout(() => {
+          window.location.reload();
+        }, 0);
+      }
     } catch (error) {
-        console.log(error);
+      console.log(error);
     } finally {
       setIsLoading(false);
     }
-  }
-  
-  if (isLoading) return <p>Loading...</p>
+  };
+
+  if (isLoading) return <p>Loading...</p>;
 
   return (
-    <div className={`w-[500px] mx-auto bg-white shadow-2xl px-6 py-8 rounded-2xl ${isLogdin ? "hidden" : "block"}`}>
+    <div
+      className={`w-[500px] mx-auto bg-white shadow-2xl px-6 py-8 rounded-2xl`}
+    >
       <h2 className="font-medium text-3xl text-center mb-4">Login Account</h2>
       <form onSubmit={onSubmit}>
         <div className="mb-3">
-          <label 
-            htmlFor={emailId}
-            className="text-base font-medium"
-          >
-            Enter your Email: 
+          <label htmlFor={emailId} className="text-base font-medium">
+            Enter your Email:
           </label>
           <input
             type="text"
@@ -75,15 +73,14 @@ export default function Login() {
             value={auth.email}
             placeholder="Enter your email"
           />
-          <span className="text-red-500 text-sm font-normal">{ errors && errors.email }</span>
+          <span className="text-red-500 text-sm font-normal">
+            {errors && errors.email}
+          </span>
         </div>
 
         <div className="mb-3">
-          <label 
-            htmlFor={passwordId}
-            className="text-base font-medium"
-          >
-            Enter your Password: 
+          <label htmlFor={passwordId} className="text-base font-medium">
+            Enter your Password:
           </label>
           <input
             type="text"
@@ -94,15 +91,25 @@ export default function Login() {
             value={auth.password}
             placeholder="Enter your password"
           />
-          <span className="text-red-500 text-sm font-normal">{ errors && errors.password }</span>
+          <span className="text-red-500 text-sm font-normal">
+            {errors && errors.password}
+          </span>
         </div>
 
         <div className="mt-8 flex justify-between">
-          <button className="px-4 py-1 bg-amber-500 rounded-sm text-white text-md font-stretch-50%">Signup</button>
-          <a href="./Login.jsx" className="text-gray-500 hover:underline text-base" onClick={handleAuthStatus}>signup?</a>
+          <button className="px-4 py-1 bg-amber-500 rounded-sm text-white text-md font-stretch-50%">
+            Signup
+          </button>
+          <Link to="/login" className="text-gray-500 hover:underline text-base">
+            signup?
+          </Link>
         </div>
-        <span className="text-md font-normal text-green-500">{ success ?? success }</span>
+        <span className="text-md font-normal text-green-500">
+          {success ?? success}
+        </span>
       </form>
     </div>
-  )
+  );
 }
+
+export default withPublic(Login);
